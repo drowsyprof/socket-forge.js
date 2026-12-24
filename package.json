@@ -1,0 +1,66 @@
+{
+  "name": "socket-forge.js",
+  "version": "0.1.0",
+  "description": "Connect to Socket Forge, a server for Forge's Magic: The Gathering rules engine, from JavaScript and TypeScript.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/drowsyprof/socket-forge.js.git"
+  },
+  "homepage": "https://github.com/drowsyprof/socket-forge.js#readme",
+  "bugs": "https://github.com/drowsyprof/socket-forge.js/issues",
+  "keywords": ["forge", "magic-the-gathering", "mtg", "card-game", "rules-engine"],
+  "type": "module",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./extension": {
+      "types": "./dist/extension.d.ts",
+      "default": "./dist/extension.js"
+    },
+    "./peer": {
+      "types": "./dist/peer.d.ts",
+      "default": "./dist/peer.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "protocol": "node scripts/protocol.mjs",
+    "example": "npm run build && node scripts/example.mjs",
+    "test": "npm run build && node --test --test-timeout=10000 \"test/*.test.mjs\"",
+    "docs:api": "typedoc",
+    "docs:dev": "npm run docs:api && vitepress dev docs",
+    "docs:build": "npm run docs:api && vitepress build docs",
+    "docs:preview": "vitepress preview docs",
+    "prepare": "tsc -p tsconfig.json"
+  },
+  "devDependencies": {
+    "typescript": "6.0.3",
+    "ws": "8.23.2",
+    "typedoc": "0.28.20",
+    "typedoc-plugin-markdown": "4.14.1",
+    "typedoc-vitepress-theme": "1.1.4",
+    "vitepress": "1.6.4",
+    "peerjs": "1.5.5"
+  },
+  "peerDependencies": {
+    "peerjs": "^1.5.5"
+  },
+  "peerDependenciesMeta": {
+    "peerjs": {
+      "optional": true
+    }
+  }
+}

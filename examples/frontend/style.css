@@ -1,0 +1,58 @@
+:root { color-scheme: light dark; --edge: light-dark(#bbb, #555); --back: light-dark(#f2f2ee, #1c1f1e); --panel: light-dark(#fff, #272b2a); --main: #2f7d4f; }
+* { box-sizing: border-box; }
+body { margin: 0; font: 16px/1.4 system-ui, sans-serif; background: var(--back); }
+main { max-width: 100rem; margin: auto; padding: 1rem; }
+main > :not(.game, .wide) { max-width: 45rem; }
+h1 { font-size: 1.5rem; margin: 0 0 .5rem; }
+h2 { font-size: 1.1rem; margin: 0 0 .5rem; white-space: pre-line; }
+p { margin: .25rem 0; white-space: pre-line; }
+button, input, select, textarea { font: inherit; padding: .4rem .7rem; border: 1px solid var(--edge); border-radius: .4rem; }
+textarea { display: block; width: 100%; margin: .5rem 0; }
+label { display: flex; gap: .5rem; align-items: center; margin: .4rem 0; }
+button { cursor: pointer; }
+button.main { background: var(--main); border-color: var(--main); color: #fff; }
+button:disabled { opacity: .5; cursor: default; }
+[role=alert] { color: light-dark(#a02020, #ff9a9a); }
+.row { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; margin: .4rem 0; }
+.panel { background: var(--panel); border: 1px solid var(--edge); border-radius: .5rem; padding: .75rem; margin: .75rem 0; }
+.list, .chat, .log { list-style: none; margin: .5rem 0; padding: 0; }
+.list li { border-bottom: 1px solid var(--edge); }
+.chat, .log { max-height: 10rem; overflow-y: auto; font-size: .9rem; }
+
+.game { display: grid; grid-template-columns: minmax(0, 1fr) 22rem; gap: 1rem; }
+.game aside { position: sticky; top: 0; align-self: start; max-height: 100vh; overflow-y: auto; }
+.prompt { min-height: 8rem; margin-top: 0; }
+.step { opacity: .75; font-size: .9rem; }
+.player { border: 1px solid var(--edge); border-radius: .5rem; padding: .5rem; margin-bottom: .5rem; }
+.player.priority { border-color: var(--main); }
+.cards, .options { display: flex; flex-wrap: wrap; gap: .5rem; margin: .4rem 0; }
+.hand { position: sticky; bottom: 0; z-index: 1; margin: 0; padding: .5rem; background: var(--panel); border: 1px solid var(--edge); border-radius: .5rem; }
+.slot { display: flex; }
+.slot .slot { margin-left: -4rem; margin-top: 1.5rem; }
+.card { position: relative; width: 6rem; aspect-ratio: 5 / 7; padding: 0; overflow: hidden; background: var(--panel); outline: 0 solid; }
+.card img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.card.small { display: inline-block; width: 5rem; border-radius: .4rem; }
+.words { display: block; padding: .3rem; font-size: .65rem; line-height: 1.2; text-align: left; }
+.tapped { transform: rotate(8deg); opacity: .65; }
+.size, .notes { position: absolute; right: 0; bottom: 0; padding: 0 .3rem; background: #000c; color: #fff; font-size: .8rem; }
+.notes { left: 0; right: 0; bottom: 1.2rem; font-size: .7rem; }
+.mana { outline: 2px dotted var(--edge); }
+.actionable { outline: 3px solid #3d8bd4; }
+.target { outline: 3px solid #d99a1c; }
+.chosen { outline: 3px solid #d23c3c; }
+.stack:empty { display: none; }
+.stack { display: flex; flex-direction: column; gap: .3rem; margin-bottom: .5rem; }
+.stack button { display: flex; gap: .5rem; align-items: center; text-align: left; }
+.stack img { width: 4rem; }
+.option { display: inline-flex; gap: .4rem; align-items: center; text-align: left; }
+.option[aria-pressed=true] { outline: 3px solid var(--main); }
+.option[data-place]:not([data-place=""])::before { content: attr(data-place) "."; font-weight: bold; }
+.sideboard { max-height: 20rem; overflow-y: auto; }
+input[type=number] { width: 5rem; }
+table { border-collapse: collapse; width: 100%; margin: .5rem 0; }
+th, td { text-align: left; padding: .2rem .5rem; border-bottom: 1px solid var(--edge); }
+input[type=range] { width: 100%; }
+#toast { position: fixed; left: 50%; bottom: 1rem; transform: translateX(-50%); background: #222; color: #fff; padding: .6rem 1rem; border-radius: .5rem; max-width: 90vw; }
+@media (max-width: 50rem) { .game { grid-template-columns: 1fr; } .game aside { position: static; max-height: none; order: -1; } .card { width: 5rem; } }
+
+.options { display: grid; gap: .5rem; }
