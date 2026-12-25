@@ -1,0 +1,22 @@
+name: Bug report
+description: Something doesn't work
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what did you expect?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: How can we make it happen again?
+      description: The shortest code that shows it is best.
+  - type: input
+    id: version
+    attributes:
+      label: The library's version or commit, and where it runs
+      placeholder: 0.1.0, Node 24 or Firefox 140
+    validations:
+      required: true

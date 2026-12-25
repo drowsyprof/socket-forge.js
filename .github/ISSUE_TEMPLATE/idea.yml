@@ -1,0 +1,22 @@
+name: Idea
+description: Something you would like it to do
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What would you like to do that you can’t do now?
+      description: The problem matters more than the solution.
+    validations:
+      required: true
+  - type: textarea
+    id: solution
+    attributes:
+      label: How might it work?
+      description: The library has only what most programs need. `forge.request` has every message.
+  - type: checkboxes
+    id: help
+    attributes:
+      label: Would you like to work on it?
+      options:
+        - label: Yes, once we agree on how

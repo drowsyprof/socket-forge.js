@@ -1,5 +1,7 @@
 # Contributing
 
+[The project board](https://github.com/users/drowsyprof/projects/2) has the work planned in all the repositories. Take something from **Ready**: say so on its issue, and we'll assign it to you.
+
 ```bash
 npm install
 npm test
