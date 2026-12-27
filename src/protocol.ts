@@ -1925,7 +1925,7 @@ export interface ClientMessages {
     /** For the variant `vanguard`: your avatar, from `welcome.vanguards`. Without one, your deck's own or a random one. */
     vanguard?: string | null;
   };
-  /** Says whether you are ready to start. You need a seat, and a deck unless you are about to draft, or the error is `notReady`. Everyone is asked again after a game and when the leader changes what is played. In a tournament it says that you are ready for your next game. */
+  /** Says whether you are ready to start. You need a seat, and a deck unless you are about to draft, or the error is `notReady`. Everyone is asked again after a game and when the leader changes what is played. With decks from a draft here, a change of what is played keeps it, so it can say that your deck is finished. In a tournament it says that you are ready for your next game. */
   ready: {
     /** Whether you are ready. */
     ready: boolean;
@@ -2218,6 +2218,8 @@ export interface ClientMessages {
     /** The card, by its place in `pack`, from 0. */
     index: number;
   };
+  /** Asks for the decks that Forge's AIs drafted, to save them. The error is `lobbyPlaying` during a game. */
+  draftedDecks: Record<string, never>;
   /** Asks for the tournaments that weren't played to the end. */
   listTournaments: Record<string, never>;
   /** Opens a lobby that goes on with a saved tournament. You lead it, and it isn't open to everyone until you say so. The error is `noTournament` when there is no such tournament, and `inLobby` when you are in a lobby or it is open in one already. */
@@ -3742,6 +3744,20 @@ export interface ServerMessages {
     /** What you have picked, in `Sideboard`. */
     picked: DeckCards;
   };
+  /** The decks that were drafted for the seats without a player. Without a draft there are none. */
+  draftedDecks: {
+    type: "draftedDecks";
+    lobby: LobbyId;
+    /** One for each seat. */
+    decks: {
+      /** The seat, from 0. */
+      seat: number;
+      /** The deck's name. */
+      name: string;
+      /** The deck in `Main` (and `Commander`), and the rest of the picks in `Sideboard`. */
+      sections: DeckCards;
+    }[];
+  };
   /** The cards you drafted and the deck you have from them. It is sent after the draft, when you change the deck with `chooseDeck` and when you reconnect. */
   draftedDeck: {
     type: "draftedDeck";
@@ -4798,6 +4814,7 @@ export interface Answers {
   boosterSets: "boosterSets";
   openBoosters: "boosters";
   pickCard: "done";
+  draftedDecks: "draftedDecks";
   listTournaments: "savedTournaments";
   resumeTournament: "lobby";
   deleteTournament: "savedTournaments";
